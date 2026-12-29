@@ -1,129 +1,95 @@
-# Nether Workshop Downloader 6 🚀
-# Download Big Workshop Mods/Collections faster and more efficiently than steam using Nether API!
+# NetherWorkshopDownloader 6
 
-<img width="912" height="864" alt="image" src="https://github.com/user-attachments/assets/d8b7b849-ba46-4d95-acc1-145d9d65f42a" />
+Paste the link of a Steam Workshop item or collection. The app downloads it and installs it into your game.
 
-Welcome to **Nether Steam Workshop Downloader**, A desktop client for the Steam Workshop. Paste the URL of an item or a collection, press Download, and it is downloaded, verified and installed into the right mods folder. It is a single program with no installer.
+**[Download the latest version](https://github.com/NethercraftMC5608/NetherWorkshopDownloader/releases/latest)** for Windows, Mac and Linux, or [join the Discord](https://discord.gg/bs9TMxMJk9) for help and news.
 
+![The app after installing a collection of 35 Arma 3 mods](app.png)
 
-## [Join the community on Discord — for support, updates, and exclusive stuff.](https://discord.gg/bs9TMxMJk9)
+## What it does
 
----
+- **Items and collections:** a collection is shown as a list with the progress of every mod.
+- **Many mods at once:** up to 12 mods install at the same time.
+- **Installs into the game:** it finds your Steam games and suggests the right mods folder. You can also choose your own.
+- **Update all:** checks every mod you installed, and only downloads the files that changed.
+- **Pause, resume, uninstall:** right-click a mod or a collection. Uninstalling only deletes files that the app put there.
+- **Updates itself:** a button appears when there's a new version.
 
-## Features
+You don't need Steam or a Steam account to download. Discord login is optional and gives you higher limits.
 
-- **Items and collections:** collections are shown as a tree with overall and per-item progress.
-- **Direct install:** finds your Steam games and their mods folders, or lets you choose a folder per game.
-- **Pause, resume, retry:** interrupted downloads continue from the parts that are already there.
-- **Update all:** checks every installed mod and downloads only the files that changed.
-- **Compressed transfers:** shows both the downloaded and the unpacked size.
+## Get started
 
+1. Download the file for your system:
+
+   | System | File |
+   |---|---|
+   | Windows 10 and 11 | `NetherWorkshopDownloader-windows-x64.exe` |
+   | Mac (Apple chip or Intel) | `NetherWorkshopDownloader-macos.dmg` |
+   | Linux (Ubuntu 22.04, Debian 12, Fedora 39 or newer) | `NetherWorkshopDownloader-linux-x64` |
+
+2. Open it. The app isn't signed, so your system warns you the first time. The [release page](https://github.com/NethercraftMC5608/NetherWorkshopDownloader/releases/latest) explains what to do.
+3. Paste a Workshop link and press **Download**. The first time you use a game, the app asks for its mods folder.
+
+You may still have to enable the mods in the game or its launcher.
+
+## Games
+
+These games need special handling, and the app takes care of it:
+
+| Game | What the app does |
+|---|---|
+| Garry's Mod | Unpacks the `.gma` addons |
+| Left 4 Dead 2 | Installs the `.vpk` files |
+| RimWorld, Don't Starve Together | Uses the folder names the game expects |
+| Project Zomboid | Installs every mod inside an item |
+| Hearts of Iron IV, Stellaris, Crusader Kings, Europa Universalis and other Paradox games | Creates the `.mod` file for the launcher |
+
+For other games, each mod gets its own folder inside the one you choose.
+
+Steam gives the mods of some games only to people who own the game. Those work if one of the server's Steam accounts owns it. **Games** in the app shows which ones those are.
+
+## Speed
+
+| Collection | SteamCMD | NetherWorkshopDownloader 6 |
+|---|---|---|
+| 15 mods, 489 MB | 32.5 s | **4.9 s** |
+| 14 mods, 810 MB | 31.1 s | **10.0 s** |
+
+Measured on one Mac, with mods that were already on the server. The first download of a collection takes longer. Single mods take about as long as with SteamCMD, Valve's command-line downloader.
 
 ## How it works
 
-**Parallel downloads (with fully custom downloader)** Content arrives as Zstandard-compressed packs of up to 16 MB. Up to 24 packs are downloaded at once over reused connections, shared between up to 12 installs. Decompression has its own limit, to keep memory use down.
+The server gets a mod from Steam once and stores it in Cloudflare R2. Everyone after that downloads the stored copy, until the mod is updated or the storage is full.
 
-**Streaming installs.** The client doesn't need the complete list of packs to begin. It asks for new ones while it downloads, and fetches each as soon as it is available.
+You don't wait for the server to finish: the app downloads each part as soon as it's ready. Every part is checked before it's installed.
 
-**Verification.** Every pack is checked against its SHA-1 before it is written. When a download resumes, packs already on disk are checked and skipped.
+## Limits
 
-**Delta updates.** Installed files are hashed and compared with the new version. Unchanged files are reused through copy-on-write clones on macOS and hard links on Windows, so they take no extra download.
+The server is shared, so there are limits for each person:
 
-**Safe installs.** Mods are assembled in a work folder next to the destination, then moved into place. If replacing the old version fails, it is restored. File names are checked so nothing can be written outside the mods folder.
-
----
-
-
-## 🔒 Whats different about Nether Workshop Downloader than other downloaders?
-
-While other downloaders only download anonymous mods, and have private accounts locked in a paywall. Nether Workshop Downloader is a community driven project that allows you to download any workshop mod on steam whether its anonymous or non anonymous.
-
-
-## How many games are there?
-Supports about 40 games as of now, more would be added in the future.
-Please be patient :)
-
-## Is this free?
-Absolutely free, you don't need to pay anything for it at all. However donations would be helpful in funding servers. But im doing this only for the convenience of you and myself.
-
-## Performance
-
-Collections install about 3 to 6 times faster than with SteamCMD, Valve's own command-line downloader. Single mods take about as long as with SteamCMD.
-
-### Collections
-
-| Collection | SteamCMD | NetherWorkshopDownloader 6 | |
-|---|---|---|---|
-| 15 mods, 489 MB | 32.5 s | 4.9 s | 6.6 times faster |
-| 14 mods, 810 MB | 31.1 s | 10.0 s | 3.1 times faster |
-
-These mods were already on the server. The first time anyone downloads a collection, the server has to get it from Steam: that took 9 seconds for the first one (14 of its 15 mods) and 14 seconds for the second.
-
-### Single mods
-
-| Mod | SteamCMD | NetherWorkshopDownloader 6 |
+| In 24 hours | New downloads from Steam | Mods the server already has |
 |---|---|---|
-| Wiremod, 21 MB | 1.8 s | 2.6 s |
-| VJ Base, 82 MB | 2.5 s | 3.1 s |
-| SProps, 381 MB | 3.4 s | 4.6 s |
-| Vanilla Expanded Framework, 22 MB | 6.7 s | 3.8 s |
+| Not logged in | 10 GB | 50 GB |
+| Logged in with Discord | 50 GB | 100 GB |
 
-SteamCMD's times don't include starting it and logging in, which adds about 4 seconds each time it runs.
+Discord accounts younger than 30 days have the limits of the first row. The server also has a limit for the whole month. When that is reached, downloads stop for everyone until the next month.
 
-### Why collections are faster
+## Privacy
 
-- **Many mods at once:** up to 12 mods install at the same time, and they share up to 24 downloads.
-- **No waiting for the whole mod:** the app downloads each part as soon as the server has it.
-- **Steam is only asked once:** after the first download, a mod comes from Cloudflare R2 until it's updated or removed from storage.
-- **Updates reuse files:** files that didn't change aren't downloaded again.
+If you log in with Discord, the server saves your Discord ID, your name, when you last used it and how much you downloaded. It never gets your email address or password. If you don't log in, your address is only saved as a hash, to count the limit.
 
-For a single small mod, most of the time goes into looking it up and getting the first part, so there is little to gain.
-## 🛠️ Getting Started
+## Questions
 
-1. **Download**: Grab the latest release from our Releases page.
-2. **Install**: Follow the setup instructions in the installer.
-3. [**Join the Community**: Get support, updates, and exclusive content on our Discord server.](https://discord.gg/bs9TMxMJk9)
-4. **Search & Download**: Launch the tool, search for a game or mod, and let NetherSpider do the rest!
+**Is it free?** Yes.
 
----
+**Is it open source?** No, the source code isn't in this repository.
 
-## 💸 Support the Project
+**It freezes or closes by itself. What can I do?** [Open an issue](https://github.com/NethercraftMC5608/NetherWorkshopDownloader/issues) and add what `crash.txt` says. On Windows it's in `%LOCALAPPDATA%\workshop-lan`, and on a Mac in `~/Library/Application Support/workshop-lan`.
 
-Your donations help keep the tool free and running smoothly, Even $1 makes a difference!
+**What happened to version 5 and NetherSpider?** Version 6 is a new program and doesn't use them.
 
-**Donate Now**\
-Thanks to all the donators, really appreciate you fr :) ❤️
+## Contact
 
----
+Questions and legal requests: NetherServerHosting@protonmail.com
 
-**Need help?**\
-Join our Discord community for support and updates.
-
----
-
-## 🤝 Contributing
-
-We’re a community-driven project! Want to help?
-
-- **Report Bugs**: Submit issues on our GitHub Issues page.
-- **Suggest Features**: Share your ideas on Discord.
-- **Donate**: Keep the proxies running with a small contribution.
-
----
-## Built with
-
-Rust · reqwest · Zstandard · SHA-1 · rustls
-
-## 📜 Disclaimer
-
-Nether Workshop Downloader is not affiliated with Valve or Steam. Use this tool responsibly and in accordance with Steam’s terms of service. For educational use, teaching steam API functions.<img src="https://github.com/user-attachments/assets/7501716d-dff2-4ff6-a17e-1113495d80d5" width=50px>
-
----
-
-## 🌐 Connect with Us
-
-- [**Discord**: Join our community for support and updates.](https://discord.gg/bs9TMxMJk9)
-- **GitHub**: Star this repo and follow along!
-- **Donate**: Support the project.
-**Please report any legal inquiries or feedback to this email: NetherServerHosting@protonmail.com**
-
+Not affiliated with Valve or Steam. Mods belong to their authors. Follow Steam's terms of service when you use this app.
