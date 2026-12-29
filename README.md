@@ -72,7 +72,7 @@ The server is shared, so there are limits for each person:
 | Not logged in | 10 GB | 50 GB |
 | Logged in with Discord | 50 GB | 100 GB |
 
-Discord accounts younger than 30 days have the limits of the first row. The server also has a limit for the whole month. When that is reached, downloads stop for everyone until the next month.
+Discord accounts younger than 30 days have the limits of the first row.
 
 ## Privacy
 
