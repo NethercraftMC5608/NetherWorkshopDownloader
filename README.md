@@ -1,19 +1,35 @@
-# NetherWorkshopDownloader5 is coming very shortly... Nether Spider API searches everywhere for public accounts and provides endless workshop support! Join our discord for progress updates. Its almost done!
+# Nether Workshop Downloader 6 🚀
+# Download Big Workshop Mods/Collections faster and more efficiently than steam using Nether API!
 
-# Nether Workshop Downloader 5 🚀
+<img width="912" height="864" alt="image" src="https://github.com/user-attachments/assets/d8b7b849-ba46-4d95-acc1-145d9d65f42a" />
 
-Welcome to **Nether Steam Workshop Downloader**, a community-driven, free "educational" tool to access Steam Workshop mods and ""demo" games securely" (coming soon) using NetherSpider a public Steam account scraper. Powered by **NetherSpider**, our proprietary crawler, this tool makes downloading mods and games effortless while prioritizing your security.
+Welcome to **Nether Steam Workshop Downloader**, A desktop client for the Steam Workshop. Paste the URL of an item or a collection, press Download, and it is downloaded, verified and installed into the right mods folder. It is a single program with no installer.
 
-*Not affiliated with @NethercraftMC5608. ;)*
+
 ## [Join the community on Discord — for support, updates, and exclusive stuff.](https://discord.gg/bs9TMxMJk9)
 
 ---
 
-## 🌟 Features
+## Features
 
-- **Download Steam Workshop Mods**: Access mods for your favorite games with ease. Whether its anonymous or non anonymous mods. Downloads collections with multi downloading.
-- **"Demo" Games Securely**: Try games using public Steam accounts fetched by NetherSpider. (Coming soon with Nether Steam Downloader)
-- **NetherWorkshopDownloader 5 Lite**: Built-in mod downloader for seamless Workshop integration, getting authentication with public steam accounts!
+- **Items and collections:** collections are shown as a tree with overall and per-item progress.
+- **Direct install:** finds your Steam games and their mods folders, or lets you choose a folder per game.
+- **Pause, resume, retry:** interrupted downloads continue from the parts that are already there.
+- **Update all:** checks every installed mod and downloads only the files that changed.
+- **Compressed transfers:** shows both the downloaded and the unpacked size.
+
+
+## How it works
+
+**Parallel downloads (with fully custom downloader)** Content arrives as Zstandard-compressed packs of up to 16 MB. Up to 24 packs are downloaded at once over reused connections, shared between up to 12 installs. Decompression has its own limit, to keep memory use down.
+
+**Streaming installs.** The client doesn't need the complete list of packs to begin. It asks for new ones while it downloads, and fetches each as soon as it is available.
+
+**Verification.** Every pack is checked against its SHA-1 before it is written. When a download resumes, packs already on disk are checked and skipped.
+
+**Delta updates.** Installed files are hashed and compared with the new version. Unchanged files are reused through copy-on-write clones on macOS and hard links on Windows, so they take no extra download.
+
+**Safe installs.** Mods are assembled in a work folder next to the destination, then moved into place. If replacing the old version fails, it is restored. File names are checked so nothing can be written outside the mods folder.
 
 ---
 
@@ -21,42 +37,47 @@ Welcome to **Nether Steam Workshop Downloader**, a community-driven, free "educa
 ## 🔒 Whats different about Nether Workshop Downloader than other downloaders?
 
 While other downloaders only download anonymous mods, and have private accounts locked in a paywall. Nether Workshop Downloader is a community driven project that allows you to download any workshop mod on steam whether its anonymous or non anonymous.
-NetherSpider API carrys a database full of accounts scraped from public account websites, using a custom steam web login handler and proxies to allow to login to hundreds of accounts and fetch app ids in seconds. This allows to create a database full of working steam accounts, in which can be used for downloading steam workshop mods free and effortlessly.
 
-![image](https://github.com/user-attachments/assets/b31bd072-a435-4ad4-a31b-0eff3a322604)
 
 ## How many games are there?
-Games will be forever increasing and to be working with the increasing amount of accounts with custom scrapers made by me take accounts from public sites by the second, however some games may be not working due to no working login credentials.
+Supports about 40 games as of now, more would be added in the future.
 Please be patient :)
 
 ## Is this free?
-Absolutely free, you don't need to pay anything for it at all. However donations would be helpful in funding proxies used to fetch accounts. But im doing this only for the convenience of you and myself.
+Absolutely free, you don't need to pay anything for it at all. However donations would be helpful in funding servers. But im doing this only for the convenience of you and myself.
 
-## Will the app get better?
+## Performance
 
-Of course, it is just basic now to get it out to you. In the upcoming updates, i will have more ui changes than API changes, all that matters is to have a **reliable** experience in using NetherWorkshopDownloader.
+Collections install about 3 to 6 times faster than with SteamCMD, Valve's own command-line downloader. Single mods take about as long as with SteamCMD.
 
-## Why is the API and client propietary?
+### Collections
 
-The program obviously is a crawler, and no website owner likes crawling. So it would be kept secret for no patching. And in order to protect the accounts. However you can use it for free until it lasts.
-## Does it download collections?
-Yes you can download collections.
+| Collection | SteamCMD | NetherWorkshopDownloader 6 | |
+|---|---|---|---|
+| 15 mods, 489 MB | 32.5 s | 4.9 s | 6.6 times faster |
+| 14 mods, 810 MB | 31.1 s | 10.0 s | 3.1 times faster |
 
-NWD5 takes advantage of steamctl, a custom handler would be built to have multiple downloads.
----
+These mods were already on the server. The first time anyone downloads a collection, the server has to get it from Steam: that took 9 seconds for the first one (14 of its 15 mods) and 14 seconds for the second.
 
-## 🕷️ How It Works
+### Single mods
 
-Our proprietary **NetherSpider** crawler scours "Steam game sharing" websites to find public accounts with access to your desired games. Here’s the process:
+| Mod | SteamCMD | NetherWorkshopDownloader 6 |
+|---|---|---|
+| Wiremod, 21 MB | 1.8 s | 2.6 s |
+| VJ Base, 82 MB | 2.5 s | 3.1 s |
+| SProps, 381 MB | 3.4 s | 4.6 s |
+| Vanilla Expanded Framework, 22 MB | 6.7 s | 3.8 s |
 
-1. **Search**: Enter a mod in Nether Steam Workshop Downloader.
-2. **Fetch**: NetherSpider gives you a account if game is working
-3. **Download**: Download **Locally** and safely through a custom steam handler, which protects your infomation.
-4. **Enjoy**: :)
-![diagram](https://github.com/user-attachments/assets/a9128f5b-ce26-420b-adb0-a1a192b08cbc)
+SteamCMD's times don't include starting it and logging in, which adds about 4 seconds each time it runs.
 
----
+### Why collections are faster
 
+- **Many mods at once:** up to 12 mods install at the same time, and they share up to 24 downloads.
+- **No waiting for the whole mod:** the app downloads each part as soon as the server has it.
+- **Steam is only asked once:** after the first download, a mod comes from Cloudflare R2 until it's updated or removed from storage.
+- **Updates reuse files:** files that didn't change aren't downloaded again.
+
+For a single small mod, most of the time goes into looking it up and getting the first part, so there is little to gain.
 ## 🛠️ Getting Started
 
 1. **Download**: Grab the latest release from our Releases page.
@@ -68,20 +89,12 @@ Our proprietary **NetherSpider** crawler scours "Steam game sharing" websites to
 
 ## 💸 Support the Project
 
-Running NetherSpider requires residential proxies, which aren’t cheap. Your donations help keep the tool free and running smoothly (and maybe buy the coder a Big Mac 🍔). Even $1 makes a difference!
+Your donations help keep the tool free and running smoothly, Even $1 makes a difference!
 
 **Donate Now**\
 Thanks to all the donators, really appreciate you fr :) ❤️
 
 ---
-We don’t host or distribute copyrighted material. We only fetch publicly available Steam accounts, leveraging Valve’s Family Sharing feature.
-## ❓ FAQ
-
-**Why is NetherSpider proprietary?**
-To prevent patches that could break the tool’s functionality, we keep NetherSpider’s code private.
-
-**Is it safe?**\
-Absolutely. Our sandboxed Steam client and offline mode ensure your IP and system remain secure.
 
 **Need help?**\
 Join our Discord community for support and updates.
@@ -97,6 +110,9 @@ We’re a community-driven project! Want to help?
 - **Donate**: Keep the proxies running with a small contribution.
 
 ---
+## Built with
+
+Rust · reqwest · Zstandard · SHA-1 · rustls
 
 ## 📜 Disclaimer
 
