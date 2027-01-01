@@ -70,7 +70,7 @@ The server is shared, so there are limits for each person:
 | In 24 hours | New downloads from Steam | Mods the server already has |
 |---|---|---|
 | Not logged in | 10 GB | 50 GB |
-| Logged in with Discord | 50 GB | 100 GB |
+| Logged in with Discord | 100 GB | 100 GB |
 
 Discord accounts younger than 30 days have the limits of the first row.
 
